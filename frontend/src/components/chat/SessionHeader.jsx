@@ -19,7 +19,7 @@ export default function SessionHeader({
 	const isHost = currentParticipantId === hostId;
 
 	return (
-		<div className="flex w-full flex-col gap-4 rounded-[28px] bg-white px-5 py-5 shadow-[0_18px_60px_rgba(15,23,42,0.08)] sm:px-6">
+		<div className="flex w-full flex-col gap-4 rounded-[28px] bg-white/90 px-5 py-5 shadow-[0_18px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:px-6">
 			<div className="flex w-full flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
 				<div className="flex flex-1 flex-col gap-3">
 					<div className="flex flex-wrap items-center gap-3">
@@ -34,7 +34,7 @@ export default function SessionHeader({
 						</Tag>
 					</div>
 					<div className="flex flex-col gap-1">
-						<Title level={2} className="!m-0 !text-2xl !text-slate-900">
+						<Title level={2} className="!m-0 !text-[22px] !leading-tight !text-slate-900 sm:!text-2xl">
 							Shared session with live updates
 						</Title>
 						<Text className="text-sm text-slate-500">

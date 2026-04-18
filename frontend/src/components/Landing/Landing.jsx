@@ -51,7 +51,7 @@ export default function Landing() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [canSubmit, form.name, message, router]);
+	}, [canSubmit, form.name, router]);
 
   const handleJoin = useCallback(async () => {
     if (!canSubmit) {
@@ -74,7 +74,7 @@ export default function Landing() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [canSubmit, form.name, form.sessionId, message, router]);
+	}, [canSubmit, form.name, form.sessionId, router]);
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-[linear-gradient(180deg,#f8fafc_0%,#eef2ff_55%,#f8fafc_100%)] px-4 py-10 sm:px-6">

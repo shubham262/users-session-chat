@@ -9,7 +9,7 @@ export default function MessageList({ messages, currentParticipantId, scrollRef 
 	return (
 		<div
 			ref={scrollRef}
-			className="flex max-h-[58vh] min-h-[360px] flex-1 flex-col gap-4 overflow-y-auto rounded-[28px] bg-white px-4 py-4 shadow-[0_18px_60px_rgba(15,23,42,0.08)] sm:px-5"
+			className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-[28px] bg-white/90 px-4 py-4 shadow-[0_18px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:px-5"
 		>
 			{messages.length === 0 ? (
 				<div className="flex flex-1 items-center justify-center">
@@ -25,10 +25,10 @@ export default function MessageList({ messages, currentParticipantId, scrollRef 
 							className={`flex w-full ${isCurrentUser ? "justify-end" : "justify-start"}`}
 						>
 							<div
-								className={`flex max-w-full flex-col gap-2 rounded-[24px] px-4 py-3 sm:max-w-[75%] ${
+								className={`flex max-w-full flex-col gap-2 rounded-[22px] px-4 py-3 sm:max-w-[72%] ${
 									isCurrentUser
-										? "bg-slate-900 text-white"
-										: "bg-slate-100 text-slate-900"
+										? "bg-slate-900 text-white shadow-[0_10px_30px_rgba(15,23,42,0.18)]"
+										: "bg-slate-50 text-slate-900 ring-1 ring-slate-200/70"
 								}`}
 							>
 								<div className="flex items-center gap-2">

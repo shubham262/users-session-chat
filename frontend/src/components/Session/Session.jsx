@@ -94,7 +94,7 @@ export default function Session({}) {
       }));
       message.error(error?.message || "Unable to load this session.");
     }
-  }, [message, normalizedSessionId]);
+  }, [normalizedSessionId]);
 
   useEffect(() => {
     loadSession();
@@ -212,7 +212,7 @@ export default function Session({}) {
       setState((prev) => ({ ...prev, isConnected: false }));
       resetLiveConnection();
     };
-  }, [currentParticipantId, message, resetLiveConnection, router, session?.id]);
+  }, [currentParticipantId, resetLiveConnection, router, session?.id]);
 
   const handleCopyInvite = useCallback(async () => {
     if (!session?.id) {
@@ -227,7 +227,7 @@ export default function Session({}) {
     } catch (_error) {
       message.error("Unable to copy the invite link.");
     }
-  }, [message, session?.id]);
+  }, [session?.id]);
 
   const handleSendMessage = useCallback(() => {
     const draft = state.draftMessage.trim();
@@ -251,7 +251,7 @@ export default function Session({}) {
       }),
     );
     setState((prev) => ({ ...prev, draftMessage: "" }));
-  }, [message, state.draftMessage]);
+  }, [state.draftMessage]);
 
   const handleEndSession = useCallback(async () => {
     const confirmed = await new Promise((resolve) => {
@@ -286,7 +286,7 @@ export default function Session({}) {
     } finally {
       setState((prev) => ({ ...prev, isEndingSession: false }));
     }
-  }, [currentParticipantId, message, resetLiveConnection, router, session?.id]);
+  }, [currentParticipantId, resetLiveConnection, router, session?.id]);
 
   const handleDraftChange = useCallback((value) => {
     setState((prev) => ({ ...prev, draftMessage: value }));
@@ -320,7 +320,7 @@ export default function Session({}) {
     } finally {
       setState((prev) => ({ ...prev, isJoining: false }));
     }
-  }, [loadSession, message, normalizedSessionId, state.joinName]);
+  }, [loadSession, normalizedSessionId, state.joinName]);
 
   if (state.isLoading || !state.sessionData) {
     if (!state.isLoading && state.needsJoin) {
@@ -426,9 +426,9 @@ export default function Session({}) {
     );
   }
 
-  return (
-    <div className="flex min-h-screen w-full bg-[linear-gradient(180deg,#f8fafc_0%,#eef2ff_55%,#f8fafc_100%)] px-4 py-5 sm:px-6 sm:py-6">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
+	return (
+		<div className="flex min-h-screen w-full bg-[linear-gradient(180deg,#f8fafc_0%,#eef2ff_55%,#f8fafc_100%)] px-4 py-5 sm:px-6 sm:py-6">
+			<div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5">
         <SessionHeader
           session={session}
           participants={participants}
@@ -438,8 +438,8 @@ export default function Session({}) {
           onEndSession={handleEndSession}
         />
 
-        <div className="flex w-full flex-col gap-5 lg:flex-row">
-          <div className="flex w-full lg:max-w-[320px] lg:min-w-[320px]">
+				<div className="flex w-full flex-1 flex-col gap-5 lg:min-h-0 lg:flex-row">
+					<div className="flex w-full lg:max-w-[320px] lg:min-w-[320px] lg:min-h-0">
             <ParticipantsPanel
               participants={participants}
               currentParticipantId={currentParticipantId}
@@ -447,7 +447,7 @@ export default function Session({}) {
             />
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-4">
+					<div className="flex min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
             <ConnectionBanner isConnected={state.isConnected} />
             <MessageList
               messages={messages}

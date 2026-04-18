@@ -1,13 +1,5 @@
-export const formatMessageTime = (value) =>
-	new Intl.DateTimeFormat("en-US", {
-		hour: "numeric",
-		minute: "2-digit",
-	}).format(new Date(value));
+import moment from "moment";
 
-export const formatSessionDate = (value) =>
-	new Intl.DateTimeFormat("en-US", {
-		month: "short",
-		day: "numeric",
-		hour: "numeric",
-		minute: "2-digit",
-	}).format(new Date(value));
+export const formatMessageTime = (value) => moment(value).format("h:mm A");
+
+export const formatSessionDate = (value) => moment(value).format("MMM D, h:mm A");

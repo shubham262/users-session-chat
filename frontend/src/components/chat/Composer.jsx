@@ -10,7 +10,7 @@ export default function Composer({
 	isSending,
 }) {
 	return (
-		<div className="flex w-full flex-col gap-3 rounded-[28px] bg-white p-4 shadow-[0_18px_60px_rgba(15,23,42,0.08)] sm:flex-row sm:items-end">
+		<div className="flex w-full flex-col gap-3 rounded-[28px] bg-white/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:flex-row sm:items-end">
 			<div className="flex flex-1">
 				<Input.TextArea
 					value={value}
@@ -27,7 +27,7 @@ export default function Composer({
 							onSend();
 						}
 					}}
-					className="!rounded-2xl !px-4 !py-3"
+					className="!rounded-2xl !px-4 !py-3 !bg-white"
 				/>
 			</div>
 			<Button
@@ -36,7 +36,7 @@ export default function Composer({
 				onClick={onSend}
 				disabled={!isConnected}
 				loading={isSending}
-				className="!h-12 !rounded-2xl !bg-slate-950 !px-6 !font-semibold !shadow-none"
+				className="!h-12 !rounded-2xl !bg-slate-950 !px-6 !font-semibold !shadow-[0_12px_30px_rgba(15,23,42,0.22)]"
 			>
 				Send
 			</Button>
