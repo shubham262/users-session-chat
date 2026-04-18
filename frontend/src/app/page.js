@@ -1,5 +1,5 @@
-import HomeView from "@/views/HomeView";
+import Landing from "@/components/Landing/Landing";
 
 export default function Home() {
-	return <HomeView />;
+	return <Landing />;
 }

@@ -9,6 +9,8 @@ export const createApp = (dependencies) => {
 		cors({
 			origin: "http://localhost:3000",
 			credentials: true,
+			allowedHeaders: ["Content-Type", "x-session-user-id"],
+			exposedHeaders: ["x-session-user-id"],
 		})
 	);
 	app.use(express.json());

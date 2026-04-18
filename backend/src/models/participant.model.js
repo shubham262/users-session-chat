@@ -8,6 +8,12 @@ const participantSchema = new mongoose.Schema(
 			index: true,
 			trim: true,
 		},
+		clientUserId: {
+			type: String,
+			required: true,
+			index: true,
+			trim: true,
+		},
 		name: {
 			type: String,
 			required: true,
@@ -18,6 +24,8 @@ const participantSchema = new mongoose.Schema(
 		timestamps: true,
 	}
 );
+
+participantSchema.index({ sessionId: 1, clientUserId: 1 }, { unique: true });
 
 export const Participant =
 	mongoose.models.Participant ||

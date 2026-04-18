@@ -1,4 +1,3 @@
-import mongoose from "mongoose";
 import { Message, Participant, Session } from "../models/index.js";
 import {
 	generateSessionId,
@@ -49,9 +48,10 @@ export const createCreateSessionHandler =
 	async (request, response) => {
 		try {
 			const name = sanitizeName(request.body?.name);
+			const clientUserId = String(request.body?.userId || "").trim();
 
-			if (!name) {
-				return response.status(400).json({ message: "Name is required." });
+			if (!name || !clientUserId) {
+				return response.status(400).json({ message: "Name and user ID are required." });
 			}
 
 			let sessionId = generateSessionId();
@@ -62,6 +62,7 @@ export const createCreateSessionHandler =
 
 			const participant = await Participant.create({
 				sessionId,
+				clientUserId,
 				name,
 			});
 
@@ -88,13 +89,14 @@ export const createJoinSessionHandler =
 	async (request, response) => {
 		try {
 			const name = sanitizeName(request.body?.name);
+			const clientUserId = String(request.body?.userId || "").trim();
 			const sessionId = String(request.body?.sessionId || "")
 				.trim()
 				.toUpperCase();
 
-			if (!name || !sessionId) {
+			if (!name || !sessionId || !clientUserId) {
 				return response.status(400).json({
-					message: "Name and session ID are required.",
+					message: "Name, session ID, and user ID are required.",
 				});
 			}
 
@@ -104,10 +106,17 @@ export const createJoinSessionHandler =
 				return response.status(404).json({ message: "Session not found." });
 			}
 
-			const participant = await Participant.create({
-				sessionId,
-				name,
-			});
+			const participant =
+				(await Participant.findOne({ sessionId, clientUserId })) ||
+				(await Participant.create({
+					sessionId,
+					clientUserId,
+					name,
+				}));
+
+			if (participant.name !== name) {
+				await Participant.updateOne({ _id: participant._id }, { name });
+			}
 
 			const payload = await buildSessionPayload(
 				sessionId,
@@ -128,21 +137,19 @@ export const createGetSessionHandler =
 			const sessionId = String(request.params?.sessionId || "")
 				.trim()
 				.toUpperCase();
-			const participantId = String(request.query?.participantId || "").trim();
+			const clientUserId = String(
+				request.header("x-session-user-id") || request.query?.userId || ""
+			).trim();
 
-			if (!sessionId || !participantId) {
+			if (!sessionId || !clientUserId) {
 				return response.status(400).json({
-					message: "Session ID and participant ID are required.",
+					message: "Session ID and user ID are required.",
 				});
 			}
 
-			if (!mongoose.Types.ObjectId.isValid(participantId)) {
-				return response.status(400).json({ message: "Invalid participant ID." });
-			}
-
 			const participant = await Participant.findOne({
-				_id: participantId,
 				sessionId,
+				clientUserId,
 			}).lean();
 
 			if (!participant) {
@@ -151,7 +158,7 @@ export const createGetSessionHandler =
 
 			const payload = await buildSessionPayload(
 				sessionId,
-				participantId,
+				participant._id.toString(),
 				getOnlineParticipantIds(sessionId)
 			);
 
